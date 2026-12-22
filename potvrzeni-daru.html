@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Žádost o potvrzení o daru | Spolek přátel ZŠ Meteo</title>
+    <meta name="description" content="Žádost o potvrzení o daru pro spolek přátel ZŠ Meteo." />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <style>
+      :root{--bg:#f6f8fa;--card:#fff;--accent:#0b6efd;--text:#0f1724;--muted:#64748b;--error:#b91c1c}
+      *{box-sizing:border-box}
+      body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--bg),#eef2ff);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+      .wrap{width:min(960px,calc(100% - 32px));margin:32px auto 64px}
+      .card{background:var(--card);border-radius:16px;box-shadow:0 10px 34px rgba(15,23,36,.08);padding:36px}
+      h1{margin:0 0 8px;font-size:1.8rem} h2{margin:28px 0 12px;font-size:1.25rem}
+      .lead{color:var(--muted);line-height:1.6;margin:0 0 24px}
+      .notice{border-left:4px solid var(--accent);background:#eff6ff;border-radius:8px;padding:14px 16px;color:#1e3a5f;margin-bottom:24px;line-height:1.55}
+      fieldset{border:1px solid #dbe3ee;border-radius:12px;padding:18px;margin:0 0 18px}
+      legend{padding:0 8px;font-weight:800}
+      .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+      .field{display:flex;flex-direction:column;gap:7px}
+      .field.full{grid-column:1/-1}
+      label,.label{font-weight:700;font-size:.94rem}
+      input,select,textarea{width:100%;border:1px solid #b9c4d3;border-radius:9px;padding:11px 12px;font:inherit;background:#fff;color:var(--text)}
+      input:focus,select:focus,textarea:focus{outline:3px solid rgba(11,110,253,.16);border-color:var(--accent)}
+      input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--error)}
+      .hint{color:var(--muted);font-size:.86rem;line-height:1.45}
+      .error{min-height:18px;color:var(--error);font-size:.86rem}
+      .radio-row{display:flex;gap:18px;flex-wrap:wrap}
+      .radio-row label{display:flex;align-items:center;gap:8px;font-weight:600}
+      .radio-row input{width:auto}
+      .consent{display:flex;align:flex-start;gap:10px}
+      .consent input{width:auto;margin-top:3px}
+      .submit{border:0;border-radius:10px;background:var(--accent);color:#fff;padding:13px 18px;font:inherit;font-weight:800;cursor:pointer}
+      .submit:hover{background:#095fd5}
+      .back{display:inline-block;margin-bottom:18px;color:#0f172a;text-decoration:none;font-weight:700}
+      .honeypot{display:none}
+      @media(max-width:700px){.wrap{width:min(100% - 20px,960px);margin:10px auto 32px}.card{padding:22px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <a class="back" href="index.html">&larr; Zpět na hlavní stránku</a>
+      <article class="card">
+        <h1>Žádost o potvrzení o daru</h1>
+        <p class="lead">Vyplňte údaje darce a podrobnosti o poskytnutém daru. Potvrzení bude možné vystavit pouze podle ověřitelných údajů o platbě.</p>
+        <div class="notice"><strong>Upozornění:</strong> Spolek potvrdí dar pouze po ověření přijaté platby. Zde uvedené údaje samy o sobě neprokazují dar .</div>
+
+        <form id="gift-form" action="https://formsubmit.co/predseda@spolekzsmeteo.cz" method="POST">
+          <input type="hidden" name="_subject" value="Žádost o potvrzení o daru" />
+          <input type="hidden" name="_cc" value="honza.zacek@gmail.com" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="true" />
+          <input type="hidden" name="_next" value="https://www.spolekzsmeteo.cz/potvrzeni-daru-dekujeme.html" />
+          <input type="hidden" name="Číslo žádosti" id="request-number" />
+          <div class="honeypot" aria-hidden="true"><label>Nevyplňovat: <input name="_honey" tabindex="-1" autocomplete="off" /></label></div>
+
+          <fieldset>
+            <legend>Typ darce</legend>
+            <div class="radio-row">
+              <label><input type="radio" name="Typ darce" value="Fyzická osoba" checked /> Fyzická osoba</label>
+              <label><input type="radio" name="Typ darce" value="Právnická osoba" /> Právnická osoba</label>
+            </div>
+          </fieldset>
+
+          <fieldset id="natural-person">
+            <legend>Údaje fyzické osoby</legend>
+            <div class="grid">
+              <div class="field"><label for="first-name">Jméno *</label><input id="first-name" name="Jméno" autocomplete="given-name" maxlength="80" required /><div class="error" data-error-for="first-name"></div></div>
+              <div class="field"><label for="last-name">Příjmení *</label><input id="last-name" name="Příjmení" autocomplete="family-name" maxlength="80" required /><div class="error" data-error-for="last-name"></div></div>
+              <div class="field"><label for="birth-name">Rodné příjmení</label><input id="birth-name" name="Rodné příjmení" autocomplete="off" maxlength="80" /><div class="hint">Vyplňte, pokud se liší od současného příjmení.</div></div>
+              <div class="field"><label for="birth-date">Datum narození *</label><input id="birth-date" name="Datum narození" type="date" autocomplete="bday" required /><div class="error" data-error-for="birth-date"></div></div>
+              <div class="field full"><label for="street">Ulice a číslo popisné/orientační *</label><input id="street" name="Ulice a číslo" autocomplete="address-line1" maxlength="120" pattern=".{3,120}" title="Uveďte ulici a číslo, například Kramperova 1007/5" required /><div class="hint">Například Meteorologická 181 nebo Kramperova 1007/5.</div><div class="error" data-error-for="street"></div></div>
+              <div class="field"><label for="city">Obec/město *</label><input id="city" name="Obec/město" autocomplete="address-level2" maxlength="80" required /><div class="error" data-error-for="city"></div></div>
+              <div class="field"><label for="postal-code">PSČ *</label><input id="postal-code" name="PSČ" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{3} ?[0-9]{2}" maxlength="6" placeholder="142 00" required /><div class="error" data-error-for="postal-code"></div></div>
+              <div class="field full"><label for="country">Stát *</label><input id="country" name="Stát" autocomplete="country-name" value="Česká republika" maxlength="80" required /></div>
+            </div>
+          </fieldset>
+
+          <fieldset id="legal-person" hidden>
+            <legend>Údaje právnické osoby</legend>
+            <div class="grid">
+              <div class="field full"><label for="company-name">Obchodní firma nebo název *</label><input id="company-name" name="Obchodní firma" autocomplete="organization" maxlength="160" /><div class="error" data-error-for="company-name"></div></div>
+              <div class="field"><label for="ico">IČO *</label><input id="ico" name="IČO" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" placeholder="12345678" /><div class="error" data-error-for="ico"></div></div>
+              <div class="field"><label for="representative">Zástupce/statutární orgán</label><input id="representative" name="Zástupce" maxlength="160" /></div>
+              <div class="field full"><label for="company-street">Sídlo: ulice a číslo *</label><input id="company-street" name="Sídlo – ulice a číslo" maxlength="120" pattern=".{3,120}" title="Uveďte ulici a číslo, například Kramperova 1007/5" /><div class="hint">Číslo popisné i orientační lze zadat jako 1007/5.</div><div class="error" data-error-for="company-street"></div></div>
+              <div class="field"><label for="company-city">Sídlo: obec/město *</label><input id="company-city" name="Sídlo – obec/město" maxlength="80" /><div class="error" data-error-for="company-city"></div></div>
+              <div class="field"><label for="company-postal">Sídlo: PSČ *</label><input id="company-postal" name="Sídlo – PSČ" inputmode="numeric" pattern="[0-9]{3} ?[0-9]{2}" maxlength="6" /><div class="error" data-error-for="company-postal"></div></div>
+              <div class="field full"><label for="company-country">Sídlo: stát *</label><input id="company-country" name="Sídlo – stát" value="Česká republika" maxlength="80" /></div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Kontaktní údaje</legend>
+            <div class="grid">
+              <div class="field"><label for="email">E-mail *</label><input id="email" name="E-mail" type="email" autocomplete="email" maxlength="160" required /><div class="error" data-error-for="email"></div></div>
+              <div class="field"><label for="phone">Telefon</label><input id="phone" name="Telefon" type="tel" autocomplete="tel" maxlength="30" /></div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Podrobnosti daru</legend>
+            <div class="grid">
+              <div class="field"><label for="amount">Částka daru (Kč) *</label><input id="amount" name="Částka daru" type="number" inputmode="decimal" min="1" max="100000000" step="0.01" required /><div class="error" data-error-for="amount"></div></div>
+              <div class="field"><label for="donation-date">Datum odeslání platby *</label><input id="donation-date" name="Datum daru" type="date" required /><div class="hint">Pokud jste provedli více plateb, uveďte datum poslední platby</div><div class="error" data-error-for="donation-date"></div></div>
+              <div class="field"><label for="variable-symbol">Variabilní symbol</label><input id="variable-symbol" name="Variabilní symbol" inputmode="numeric" pattern="[0-9]{1,10}" maxlength="10" placeholder="např. 1234567890" /><div class="error" data-error-for="variable-symbol"></div></div>
+              <div class="field"><label for="specific-symbol">Specifický symbol</label><input id="specific-symbol" name="Specifický symbol" inputmode="numeric" pattern="[0-9]{1,10}" maxlength="10" value="222" /><div class="hint">Pokud jste platili podle aktuálních pokynů, platí specifický symbol 222.</div><div class="error" data-error-for="specific-symbol"></div></div>
+              <div class="field full"><label for="bank-reference">Identifikátor bankovní platby / zpráva pro příjemce</label><input id="bank-reference" name="Identifikátor platby" maxlength="140" placeholder="např. jméno a třída dítěte" /><div class="hint">Uveďte údaj, který umožní spolek jednoznačně přiřadit platbu k darci.</div></div>
+              <div class="field full"><label for="payment-account">Číslo účtu odesílatele</label><input id="payment-account" name="Účet odesílatele" maxlength="50" placeholder="např. 19-123457/0710" /><div class="hint">V případě společného účtu nebo bankovní platby z účtu jiného dárce uveďte tento údaj, abyste pomohli ověřit dar.</div></div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Souhlas a odeslání</legend>
+            <label class="consent"><input id="consent" name="Souhlas se zpracováním osobních údajů" type="checkbox" value="Souhlas udělen" required /><span>Souhlasím se zpracováním osobních údajů poskytnutých touto žádostí pro účely vystavení potvrzení o daru, jeho evidence a komunikace se spolkem. Údaje budou použity pouze pro tuto účelovou komunikaci. *</span></label>
+            <div class="error" data-error-for="consent"></div>
+          </fieldset>
+
+          <button class="submit" type="submit">Odeslat žádost</button>
+        </form>
+      </article>
+    </main>
+
+    <script>
+      const form = document.getElementById('gift-form');
+      const naturalFieldset = document.getElementById('natural-person');
+      const legalFieldset = document.getElementById('legal-person');
+      const today = new Date();
+      const todayValue = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      document.getElementById('donation-date').max = todayValue;
+      document.getElementById('birth-date').max = todayValue;
+      const requestId = (globalThis.crypto?.randomUUID?.() || Math.random().toString(36).slice(2, 10)).slice(0, 8).toUpperCase();
+      document.getElementById('request-number').value = 'DAR-' + todayValue.replaceAll('-', '') + '-' + requestId;
+
+      function setConditionalFields() {
+        const legal = form.querySelector('input[name="Typ darce"]:checked').value === 'Právnická osoba';
+        naturalFieldset.hidden = legal;
+        legalFieldset.hidden = !legal;
+        naturalFieldset.querySelectorAll('input').forEach(input => { input.disabled = legal; });
+        legalFieldset.querySelectorAll('input').forEach(input => { input.disabled = !legal; });
+      }
+
+      function validateIco(value) {
+        if (!/^\d{8}$/.test(value)) return false;
+        const weights = [8, 7, 6, 5, 4, 3, 2];
+        const sum = weights.reduce((total, weight, index) => total + Number(value[index]) * weight, 0);
+        const remainder = sum % 11;
+        const check = (11 - remainder) % 10;
+        return check === Number(value[7]);
+      }
+
+      function normalizePostal(value) {
+        return value.replace(/\s/g, '');
+      }
+
+      function setError(input, message) {
+        input.setAttribute('aria-invalid', message ? 'true' : 'false');
+        const error = document.querySelector('[data-error-for="' + input.id + '"]');
+        if (error) error.textContent = message;
+      }
+
+      function validatePostal(input) {
+        const clean = normalizePostal(input.value);
+        if (!/^\d{5}$/.test(clean)) return 'Zadejte PSČ ve formátu 123 45.';
+        return '';
+      }
+
+      function validateField(input) {
+        let message = '';
+        if (input.disabled) return true;
+        if (input.required && !input.value.trim()) message = 'Toto pole je povinné.';
+        else if (input.type === 'email' && input.value && input.validity.typeMismatch) message = 'Zadejte platnou e-mailovou adresu.';
+        else if (input.id === 'postal-code' || input.id === 'company-postal') message = validatePostal(input);
+        else if (input.id === 'street' || input.id === 'company-street') {
+          if (input.value.trim().length < 3 || !/\d/.test(input.value)) message = 'Uveďte ulici a číslo popisné.';
+        } else if (input.id === 'city' || input.id === 'company-city') {
+          if (input.value.trim().length < 2) message = 'Zadejte název obce nebo města.';
+        } else if (input.id === 'ico' && input.value && !validateIco(input.value)) message = 'Zkontrolujte číslo IČO.';
+        else if (input.id === 'birth-date' && input.value && input.value > todayValue) message = 'Datum narození nemůže být v budoucnosti.';
+        else if (input.id === 'donation-date' && input.value && input.value > todayValue) message = 'Datum daru nemůže být v budoucnosti.';
+        else if (input.id === 'amount' && input.value && Number(input.value) <= 0) message = 'Částka musí být větší než 0 Kč.';
+        else if (input.pattern && input.value && !input.checkValidity()) message = 'Zadejte hodnotu požadovaného formátu.';
+        else if (input.type === 'checkbox' && input.required && !input.checked) message = 'Souhlas je nutné potvrdit.';
+
+        setError(input, message);
+        return !message;
+      }
+
+      form.querySelectorAll('input[name="Typ darce"]').forEach(radio => radio.addEventListener('change', setConditionalFields));
+      form.querySelectorAll('input,select,textarea').forEach(input => {
+        input.addEventListener(input.type === 'checkbox' ? 'change' : 'blur', () => validateField(input));
+      });
+
+      form.addEventListener('submit', event => {
+        let valid = true;
+        form.querySelectorAll('input,select,textarea').forEach(input => {
+          if (!input.disabled && !validateField(input)) valid = false;
+        });
+        if (!valid) {
+          event.preventDefault();
+          form.querySelector('[aria-invalid="true"]')?.focus();
+        }
+      });
+
+      setConditionalFields();
+    </script>
+  </body>
+</html>
